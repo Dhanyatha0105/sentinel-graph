@@ -1,0 +1,277 @@
+﻿Architectural Paradigms for Agentic Quality Assurance and Graph-Based Identity Risk Governance in Enterprise Ecosystems
+The contemporary software delivery landscape and the security perimeters that protect it are undergoing a fundamental shift from static, rule-based systems to dynamic, agentic architectures. This evolution is particularly visible in the domains of release testing and identity governance, where manual processes have become the primary bottleneck for organizational agility and the weakest link in cybersecurity posture. The Atos Srijan 2026 hackathon provides a unique platform to address these challenges through the lens of autonomous intelligence and graph-based modeling. By synthesizing the capabilities of agentic workflows for software validation with the structural power of Graph Neural Networks (GNNs) for identity risk assessment, enterprises can achieve a state of continuous quality and zero-trust resilience.
+The rapid proliferation of agentic AI in 2025 has redefined the boundaries of automation, moving from simple information retrieval to systems capable of reasoning, planning, and executing complex multi-step tasks.1 In the realm of software testing, this translates to the move from scripted automation, which breaks under the slightest UI change, to autonomous testing agents that perceive application intent and self-heal in real-time.3 Simultaneously, the complexity of modern multi-cloud environments has made traditional role-based access control (RBAC) models unsustainable, necessitating intelligent role mining that can analyze thousands of overlapping permissions to enforce the principle of least privilege.5
+The following analysis details two industry-level solutions: the Axiom-QA Framework for Problem Statement 4 and the Sentinel-Graph Engine for Problem Statement 11. These solutions are tailored to the researcher's existing expertise in Kubernetes MLOps, autonomous agents, and graph-based behavioral analysis.7
+Advanced Agentic Architectures for Context-Aware Release Testing
+The traditional approach to software testing during sprints remains heavily manual, checklist-driven, and fragmented, leading to a persistent gap between development velocity and quality assurance.8 The proposed solution for Problem Statement 4, the Axiom-QA Framework, moves beyond simple script execution to provide autonomous reasoning, self-healing, and historical learning.4 This framework inhabits the entire software development lifecycle (SDLC), transforming requirements ingested from tools like Jira or Azure DevOps into executable journeys aligned with business intent.3
+Hierarchical Multi-Agent Orchestration and Deliberation
+A single-agent approach to complex software testing often fails due to context window limitations, hallucinations in tool selection, and an inability to maintain long-term testing goals.11 Industry-level solutions must adopt a multi-agent committee framework where diverse testing personas collaborate through structured deliberation to achieve consensus on testing actions.11 The Axiom-QA Framework utilizes a central Orchestrator Agent to manage the testing lifecycle, delegating specialized tasks to sub-agents with distinct cognitive profiles.13
+
+
+Agent Role
+	Primary Function
+	Technical Mechanism
+	Orchestrator
+	Life-cycle management and consensus building
+	LangGraph-based state machine 15
+	Requirements Analyst
+	User story ingestion and intent mapping
+	NLP with Gherkin-style structured output 17
+	Scenario Architect
+	Test case generation and edge case synthesis
+	ReAct pattern with Tree of Thoughts (ToT) 19
+	Execution Pilot
+	Browser automation and API orchestration
+	Playwright/Selenium integration with vision 11
+	Quality Critic
+	Result validation and hallucination checking
+	LLM-as-a-Judge with rubric-based scoring 21
+	Diagnostic Healer
+	Root cause analysis and locator self-repair
+	Visual AI and DOM structural analysis 3
+	The implementation of this hierarchy ensures that the unit of failure is no longer a single output, but the sequence of decisions leading to it, allowing for more robust error handling and transparency.23 By employing a three-round voting protocol, the framework achieves higher task success rates (exceeding 90%) compared to single-agent baselines by ensuring that proposed actions are validated against the visual and structural state of the application.11 For example, when the Execution Pilot proposes a click action on a "Submit" button, the Quality Critic verifies that the button is indeed visible and interactive in the current DOM snapshot before the action is finalized.11
+Contextual Knowledge Retrieval and Historical Learning Systems
+The primary differentiator of an agentic system over traditional automation is its ability to learn from past results and defects.8 The Axiom-QA Framework implements a Retrieval-Augmented Generation (RAG) pipeline that acts as the "institutional memory" of the testing environment.17 This pipeline retrieves relevant information from historical Jira tickets, Confluence documentation, and past defect logs to ground the generation of new test scenarios.27
+The architecture utilizes Sentence-Transformers for semantic embeddings and FAISS for efficient approximate nearest neighbor search.29 To avoid "Lost in the Middle" errors where the agent ignores crucial context found in the center of long documents, the system employs pinned constraints, placing critical testing rules adjacent to the user input in the prompt structure.31 Furthermore, a self-corrective RAG flow is implemented, where a "Judge Agent" evaluates the quality of retrieved documents before they are used to inform test generation, redirecting to a broader search if the internal knowledge base is ambiguous.32
+The learning mechanism is formalized through the accumulation of successful trajectories. When a test journey is completed successfully, its execution steps and the associated application state are stored in a vector database. During subsequent release testing, the Scenario Architect agent queries this database to find "successful patterns," reducing the probability of generating invalid test steps and ensuring that regressions in previously stable paths are detected immediately.3
+Autonomous Scenario Synthesis and Edge Case Generation
+Traditional testing is often limited to "happy path" scenarios, leaving the application vulnerable to edge cases and unexpected user behaviors.8 Axiom-QA addresses this by utilizing vision-enabled LLMs to analyze application screens and automatically create functional test scenarios covering common user journeys, boundary conditions, and negative flows.18
+The Scenario Architect agent generates test data sets with synthetic names, credit scores, and transaction patterns that behave like production data without violating compliance.28 By analyzing the source code and historical defect patterns, the agent identifies which parts of the system are most error-prone and suggests targeted tests to address those weak points.18 This predictive defect analysis shifts the focus of the QA team from detection to prevention, identifying high-risk areas before they impact production.9
+
+
+Test Category
+	Generation Strategy
+	Expected Outcome
+	Positive/Happy Path
+	Align with Jira acceptance criteria
+	Validation of core business logic 17
+	Boundary Analysis
+	Test minimum/maximum input thresholds
+	Prevention of buffer overflows or logic errors 18
+	Negative/Adversarial
+	Input invalid data or trigger error states
+	Verification of error handling and security 11
+	Exploratory
+	Simulate non-linear human interactions
+	Discovery of unexpected UI flaws or crashes 9
+	Self-Healing Intelligence and Maintenance Reduction
+Test maintenance is where automation ROI typically dies, as Selenium users spend up to 80% of their time fixing broken tests.3 Axiom-QA addresses this through self-healing AI agents that eliminate the burden of brittle locators.3 When a UI change occurs—such as a button being moved or a CSS selector being renamed—the Diagnostic Healer agent detects the failure and recalibrates its understanding of the element.41
+The healing process involves multiple techniques: visual analysis compares the current appearance to historical successful executions; DOM structure examination identifies element relationships; and contextual understanding recognizes functional purpose (e.g., identifying a "cart" icon even if its ID has changed).3 Machine learning models combine these signals to determine the most likely match with approximately 95% accuracy, updating the test script automatically and logging the change for later review by a human engineer.3
+Failure Intelligence and Automated Root Cause Analysis
+A critical requirement for enterprise-grade testing agents is the production of comprehensive reports with failure evidence.8 Manual diagnosis of failures is time-consuming, consuming 30 to 90 minutes per investigation for experienced engineers.45 Axiom-QA features an automated log correlation engine that aligns timestamps across application logs, device telemetry, and network traces to pinpoint exactly why a test failed.46
+The system distinguishes between genuine application defects, test environment issues, and test implementation problems by simultaneously examining network traffic, console logs, and DOM snapshots.45 This transforms debugging from hours of manual investigation into seconds of automated analysis with actionable insights.35
+
+
+Evidence Component
+	Information Captured
+	Strategic Utility
+	Annotated Screenshots
+	Visual state at point of failure
+	Identifies UI rendering or layout issues 45
+	Video Trajectories
+	Complete sequence of agent actions
+	Localizes logic spirals or navigation errors 31
+	Correlated Logs
+	Backend stack traces aligned with UI events
+	Pinpoints integration points or database failures 42
+	DOM Snapshots
+	Structural state of the web page
+	Exposes locator mismatches or hidden elements 42
+	The resulting diagnostic reports are pushed to engineering tools like Jira or Slack, providing developers with the exact point of failure, reproduction steps, and suggested fixes, thereby reducing the mean time to resolution (MTTR) by up to 75%.45
+Intelligent Identity Governance and Adaptive Risk Scoring
+Problem Statement 11 focuses on the failure of static conditional access policies to adapt to evolving behavior and threats, resulting in security gaps or unnecessary access blocks.8 The proposed solution, the Sentinel-Graph Engine, utilizes a heterogeneous Graph Neural Network (GNN) to learn latent user-resource interaction patterns and provide dynamic risk scoring for adaptive authentication decisions.51 This solution directly addresses the "over-provisioning" crisis by recommending optimized roles based on actual behavioral proximity within the access graph.52
+Modeling IAM as a Heterogeneous Knowledge Graph
+Traditional identity systems rely on flat tabular data, which fails to capture the complex relationships and dependencies between users, roles, and resources.53 The Sentinel-Graph Engine models the enterprise identity ecosystem as a heterogeneous graph   , where nodes (  ) represent distinct entity types and edges (  ) encode the relationships between them.52
+
+
+Node Type
+	Attribute Vectors
+	Edge Relationship
+	User (  )
+	Department, job title, office location
+	  
+ (Role) 52
+	Role (  )
+	Business function, seniority level
+	  
+ (Permission) 52
+	Permission (  )
+	Action type (Read, Write, Admin)
+	  
+ (Resource) 54
+	Resource (  )
+	Sensitivity, data type, IP range
+	  
+ (User) 51
+	Edge weights are dynamically calculated based on access frequency, recency, and duration, allowing the graph to truthfully reflect the current state of access rather than an idealized "golden" state.5 This modeling approach reveals hidden patterns, overlapping privileges, and anomalous assignments that are invisible in traditional IAM reports.52
+Inductive Representation Learning with GraphSAGE
+To process enterprise-scale datasets containing tens of thousands of identities, the Sentinel-Graph Engine utilizes the GraphSAGE (Graph SAmple and aggreGatE) operator.6 Unlike transductive methods that require all nodes to be present during training, GraphSAGE is inductive, allowing the risk engine to generate embeddings for previously unseen users or resources by learning an aggregation function over a node's local neighborhood.56
+The core mathematical operation involves aggregating feature vectors from a node's neighbors and combining them with the node's own features:
+  
+
+where    is the representation of node    at layer   ,    is its neighborhood, and    is a differentiable aggregation function such as mean, max-pooling, or LSTM.56 This enables the model to capture not just individual attributes but the structural context of how a user interacts with the network.52 For example, an administrator who only accesses development databases is embedded differently than one who frequently interacts with production financial records.52
+Peer Group Deviation and Weighted Suspicion Scoring
+The researcher's existing "smurfing-hunter" scoring engine is repurposed here to provide a dynamic risk score ranging from 0 to 100.8 This score is a composite of multiple signal categories: temporal access patterns (e.g., unusual login times), device telemetry (e.g., browser fingerprinting), and location anomalies (e.g., "impossible travel").59
+A primary differentiator of this solution is the implementation of Peer Group Deviation Scoring.8 Instead of only comparing a user's current behavior to their own historical baseline, the engine uses Louvain community detection on the node embeddings to identify functional "peer groups".52 If a user in the "Human Resources" group suddenly begins exhibiting access patterns typical of the "Cloud Operations" group—even if the user has been granted those permissions—the risk score is escalated due to the high structural deviation from their peers.8
+
+
+Risk Feature
+	Source Data
+	Deviation Mechanism
+	Temporal Velocity
+	IAM Auth Logs
+	Access outside standard shift hours 58
+	Geo-Velocity
+	Login Coordinates
+	Impossible travel between locations 58
+	Entity Affinity
+	Resource Access Graph
+	Accessing low-utility/high-sensitivity resources 52
+	Peer Alignment
+	Cluster Embeddings
+	High distance from community centroid 52
+	Intelligent Role Mining for Least Privilege Access
+Problem Statement 11 explicitly requires a system to recommend optimized roles and identify excessive permissions.8 The Sentinel-Graph Engine achieves this by analyzing the bipartite user-permission graph to find tightly connected communities.52 By clustering permissions that are frequently used together by the same sets of users, the system discovers "latent roles" that reflect actual business operations rather than outdated organizational charts.52
+The optimization process involves several stages:
+1. Access Pruning: Stale or low-utility permissions (those not used in the last 90 days) are flagged for removal.52
+2. Role Consolidation: Redundant roles with highly overlapping permission sets (greater than 85% Jaccard similarity) are recommended for merging.52
+3. Hierarchical Restructuring: The engine proposes junior-senior relationships by identifying roles that are strict subsets of others, simplifying the role hierarchy.52
+Experimental evaluation of such graph-based frameworks demonstrates a 38% reduction in role redundancy and a 27% increase in access accuracy, aligning the enterprise perimeter with the principle of least privilege.52
+Privacy-Preserving Data Mining and Compliance
+The solution adheres to the guardrail that no sensitive user data be stored and that analysis relies on anonymized datasets.8 Sentinel-Graph integrates a multi-layered Privacy-Preserving Data Mining (PPDM) approach.62
+Data is first processed using k-anonymity, ensuring that each record is indistinguishable from at least    others by generalizing quasi-identifiers.64 For example, specific names are replaced with department-level identifiers. To protect against re-identification through graph structure analysis, the system implements Differential Privacy (DP) by adding calibrated Laplace noise to the node features and edge existence probabilities during training.66
+The mathematical guarantee of   -differential privacy ensures that the inclusion or exclusion of any single user's access records does not significantly alter the output of the role mining algorithm, protecting individual privacy while maintaining the utility of the global patterns discovered.67
+  
+
+where    is the role mining function and    is its sensitivity.66 This rigorous approach ensures compliance with GDPR and HIPAA while enabling the deep insights required for modern identity governance.69
+Technical Implementation and MLOps Strategy
+The successful deployment of these agentic and graph-based solutions requires a robust infrastructure that supports large-scale data processing, model orchestration, and continuous monitoring. Leveraging the researcher's background in Kubernetes MLOps, LangGraph, and RAG pipelines, the proposed implementation strategy emphasizes scalability, observability, and real-time adaptation.7
+Kubernetes-Native Multi-Agent Orchestration
+Both Axiom-QA and Sentinel-Graph are designed as microservices deployed on a Kubernetes cluster, utilizing an Istio service mesh for secure, observable inter-agent communication.7 The orchestration layer uses LangGraph to manage stateful, multi-actor applications, enabling complex task automation and human-in-the-loop interventions.15
+The LangGraph "checkpointing" system allows agents to persist context across sessions, which is crucial for long-running release testing cycles.15 If an agent node fails, Kubernetes automatically restarts it, and the orchestrator resumes the workflow from the last saved state, ensuring high availability and fault tolerance.15
+Distributed GNN Training and Scaling
+To handle the "neighbor explosion" problem inherent in training GNNs on large enterprise graphs, the system utilizes PyTorch Geometric’s distributed neighbor sampling.57 The IAM graph is partitioned across multiple CPU/GPU nodes using the METIS algorithm, which balances the number of nodes per partition while minimizing edge cuts.72
+Training is synchronized via Remote Procedure Calls (RPC), allowing the model to learn from global patterns while maintaining local data sovereignty.72 This architecture enables the Sentinel-Graph engine to process 30,000+ identities and millions of access events, with retraining occurring on a weekly cadence to incorporate evolving behavioral patterns.6
+Continuous Quality Intelligence and Drift Detection
+Agentic systems are prone to "cognitive degradation" or drift over time, where changes in the application UI or shifts in user behavior cause the model's accuracy to decline.23 The Axiom-QA framework integrates real-time drift detection by monitoring the "shape" of agent execution trajectories.12
+Using MLflow, the system logs every agent proposal, consensus action, and validator outcome into a structured database.11 If the execution trajectory for a standard user journey begins to look like a "logic spiral"—indicating the agent is stuck in an inefficient polling loop—the system triggers an automatic alert and reverts the agent to a previous, stable version of its system prompt.31
+
+
+Drift Type
+	Metric Monitored
+	Mitigation Strategy
+	Semantic Drift
+	Hallucination rate in test cases
+	Re-calculate embeddings/retrain RAG 17
+	Behavioral Drift
+	Tool selection accuracy
+	Adjust temperature/update system instructions 12
+	Concept Drift
+	Risk scoring precision/recall
+	Weekly GNN retraining on new IAM logs 52
+	Infrastructure Drift
+	Agent execution latency
+	Horizontal pod autoscaling on Kubernetes 7
+	Industrial Integration: Jira, Azure DevOps, and Atlassian Forge
+The Axiom-QA agent is integrated directly into the developer's ecosystem using Atlassian Forge and the Model Context Protocol (MCP).76 This allows the agent to ingest user stories directly from Jira and publish test reports as ADF (Atlassian Document Format) comments with associated references.76
+For Azure DevOps environments, the agent utilizes Service Principals registered in Microsoft Entra ID to securely access work items and pipelines.79 The generation process is Teams-native, allowing developers to trigger test cycles and receive failure insights through a centralized dashboard without switching context between tools.13
+Strategic Value and Industrial Impact
+The implementation of these solutions offers significant business value, particularly for large enterprises in regulated sectors such as finance, healthcare, and global IT services.9
+Economic Viability of Autonomous Quality Assurance
+Traditional manual testing and root cause analysis are massive resource drains. By automating the generation of test scenarios and the diagnosis of failures, Axiom-QA achieves:
+* 70% reduction in test creation time: Accelerating the journey from requirement to validated feature.43
+* 80% reduction in maintenance effort: Eliminating the repetitive toil of fixing brittle scripts.3
+* 213% ROI within six months: Driven by faster release cycles and a significant reduction in production defect leakage.81
+Security Resilience of Graph-Based Identity Governance
+The Sentinel-Graph engine addresses the systemic vulnerabilities of static IAM policies. Organizations using behavioral analytics are five times more likely to detect and respond to threats faster than those relying on signature-based systems.82 The specific impact of the GNN-based approach includes:
+* 38% reduction in role redundancy: Simplifies the access landscape and reduces the attack surface.52
+* 93.5% precision in anomaly detection: Proactively identifies insider threats, privilege escalation, and lateral movement attacks that evade conventional systems.51
+* Adaptive Compliance: Automates the generation of audit-ready reports that map actual access patterns to job functions, ensuring alignment with SOX, GDPR, and HIPAA.80
+Final Conclusions
+The Atos Srijan 2026 hackathon provides the ideal context to deploy these two pioneering solutions. Axiom-QA represents the next generation of release testing, transforming it from a reactive bottleneck into an autonomous, learning discipline. By leveraging the researcher's background in LangGraph and Kubernetes, this framework provides the reliability and scalability required for enterprise-grade QA.
+Sentinel-Graph addresses the core challenge of identity governance in the zero-trust era. By modeling the identity perimeter as a dynamic interaction graph and utilizing the inductive power of GNNs, the engine provides an adaptive defense mechanism that evolves alongside the organization. These solutions, grounded in state-of-the-art research and tailored to the researcher's unique portfolio, provide a comprehensive roadmap for an intelligent, secure, and agile industrial future.
+The convergence of agentic workflows and graph-based reasoning is not merely an incremental improvement; it is a fundamental reconfiguration of how software is validated and how digital identities are protected. As enterprises navigate the complexities of 2026 and beyond, these architectural paradigms will serve as the foundation for autonomous, resilient, and human-governed digital ecosystems.
+Works cited
+1. The state of AI in 2025: Agents, innovation, and transformation - McKinsey, accessed on February 23, 2026, https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai
+2. State of the Art of Agentic AI Transformation | Bain & Company, accessed on February 23, 2026, https://www.bain.com/insights/state-of-the-art-of-agentic-ai-transformation-technology-report-2025/
+3. AI Agents for Software Testing: Automation & Self-Healing - Virtuoso QA, accessed on February 23, 2026, https://www.virtuosoqa.com/post/agent-based-ai-reshaping-software-testing
+4. Agentic AI for Software Testing | Benefits and its Trends - XenonStack, accessed on February 23, 2026, https://www.xenonstack.com/blog/agentic-software-testing
+5. US10848499B2 - System and method for role mining in identity management artificial intelligence systems using cluster based analysis of network identity graphs - Google Patents, accessed on February 23, 2026, https://patents.google.com/patent/US10848499B2/en
+6. Graph AI for Visual, Actionable Enterprise Role Mining - Neo4j, accessed on February 23, 2026, https://neo4j.com/nodes-ai/agenda/graph-ai-for-visual-actionable-enterprise-role-mining/
+7. Savinay Pandey SaviPandey - GitHub, accessed on February 23, 2026, https://github.com/SaviPandey
+8. 698c4c3945563_Final_Problem__Statements (1).csv
+9. Role of AI Agents in Today's Software Testing - Mindbowser, accessed on February 23, 2026, https://www.mindbowser.com/ai-agents-in-software-testing/
+10. AI feature guide | Jira Service Management - Atlassian, accessed on February 23, 2026, https://www.atlassian.com/software/jira/service-management/product-guide/tips-and-tricks/artificial-intelligence
+11. Multi-Agent LLM Committees for Autonomous Software Beta Testing - arXiv, accessed on February 23, 2026, https://arxiv.org/html/2512.21352v1
+12. What is AI Agent Evaluation? | Databricks, accessed on February 23, 2026, https://www.databricks.com/glossary/agent-evaluation
+13. AI-Powered Test Case Creation for Azure DevOps Built by Optimus Information Inc., accessed on February 23, 2026, https://www.optimusinfo.com/resources/case-study/testcasegenerator/
+14. Building a Multi-Agent RAG System with LangGraph | by Wesley Huber | Jan, 2026 | Medium, accessed on February 23, 2026, https://wesleybaxterhuber.medium.com/building-a-multi-agent-rag-system-with-langgraph-43071904b123
+15. LangGraph: Agent Orchestration Framework for Reliable AI Agents - LangChain, accessed on February 23, 2026, https://www.langchain.com/langgraph
+16. LangGraph AI Framework 2025: Complete Architecture Guide + Multi-Agent Orchestration Analysis - Latenode Blog, accessed on February 23, 2026, https://latenode.com/blog/ai-frameworks-technical-infrastructure/langgraph-multi-agent-orchestration/langgraph-ai-framework-2025-complete-architecture-guide-multi-agent-orchestration-analysis
+17. RAG-Augmented Agile Story Generation: An Architectural Framework for LLM-Powered Backlog Automation - Dev.to, accessed on February 23, 2026, https://dev.to/manasa_nandelli_707b6d6f2/rag-augmented-agile-story-generation-an-architectural-framework-for-llm-powered-backlog-automation-2md0
+18. AI-Based Test Case Generation from Jira Stories, Swagger, or Code | IJCT Journal, accessed on February 23, 2026, https://ijctjournal.org/wp-content/uploads/2025/06/AI-Based-Test-Case-Generation-from-Jira-Stories-Swagger-or-Code.pdf
+19. AI Agent in 2025: Ultimate Guide to Architecting Autonomous Workflows - Asterdio, accessed on February 23, 2026, https://asterdio.com/ai-agent-in-2025/
+20. LangChain AI Agents: Complete Implementation Guide 2025, accessed on February 23, 2026, https://www.digitalapplied.com/blog/langchain-ai-agents-guide-2025
+21. How we built our multi-agent research system - Anthropic, accessed on February 23, 2026, https://www.anthropic.com/engineering/multi-agent-research-system
+22. Prevent AI Agent Failures with Reliable Testing Frameworks 2025 - OneReach, accessed on February 23, 2026, https://onereach.ai/blog/why-testing-is-critical-for-ai-agents/
+23. Agentic AI systems don't fail suddenly — they drift over time - CIO, accessed on February 23, 2026, https://www.cio.com/article/4134051/agentic-ai-systems-dont-fail-suddenly-they-drift-over-time.html
+24. Diagnosing and Measuring AI Agent Failures: A Complete Guide - Maxim AI, accessed on February 23, 2026, https://www.getmaxim.ai/articles/diagnosing-and-measuring-ai-agent-failures-a-complete-guide/
+25. AI Agents for Jira - Atlassian Marketplace, accessed on February 23, 2026, https://marketplace.atlassian.com/apps/1231400/ai-agents-for-jira
+26. Error Pattern Detection AI Agents - Relevance AI, accessed on February 23, 2026, https://relevanceai.com/agent-templates-tasks/error-pattern-detection
+27. JIRA Support RAG System With Groq, LLM, Faiss And Gemma2 - Kesem Solutions, accessed on February 23, 2026, https://kesemsolutions.com/jira-support-rag-system-local-embeddings-groq/
+28. Understanding RAG, Retrieval Augmented Generation in test automation | by tanvi mittal, accessed on February 23, 2026, https://medium.com/@tanvimittalQA/understanding-rag-retrieval-augmented-retrieval-in-test-automation-ec7c0b4ead0c
+29. RAG4Tickets: AI-Powered Ticket Resolution via Retrieval-Augmented Generation on JIRA and GitHub Data - Clareus, accessed on February 23, 2026, https://clareus.org/pdf/csse/CSSE-02-063.pdf
+30. From RAG to Context - A 2025 year-end review of RAG - RAGFlow, accessed on February 23, 2026, https://ragflow.io/blog/rag-review-2025-from-rag-to-context
+31. Why AI Agents Break: A Field Analysis of Production Failures - Arize AI, accessed on February 23, 2026, https://arize.com/blog/common-ai-agent-failures/
+32. Self-Corrective RAG: What, Why and How to Implement It - AgileTest, accessed on February 23, 2026, https://agiletest.app/self-corrective-rag/
+33. The Future of Auto Heal Testing with Adaptive AI and Continuous Learning - Mabl, accessed on February 23, 2026, https://www.mabl.com/blog/adaptive-ai-auto-heal-testing-continuous-learning
+34. AI-Powered Test Case Generation: From Azure DevOps Tickets to Structured Test Cases with Ollama - Levi9 Serbia, accessed on February 23, 2026, https://levi9-serbia.medium.com/ai-powered-test-case-generation-from-azure-devops-tickets-to-structured-test-cases-with-ollama-bcf292621ad6
+35. What is System Testing? (Types, Process, Best Practices), accessed on February 23, 2026, https://www.virtuosoqa.com/post/what-is-system-testing
+36. AI In Software Testing: Join The AI Testing Tools Era - testRigor, accessed on February 23, 2026, https://testrigor.com/ai-in-software-testing/
+37. AI in Software Testing: Top Use Cases You Need To Know - SmartDev, accessed on February 23, 2026, https://smartdev.com/ai-use-cases-in-software-testing/
+38. Agentic AI Testing: The Future of Autonomous Software QA - TestGrid, accessed on February 23, 2026, https://testgrid.io/blog/agentic-ai-testing/
+39. How AI is Reshaping Test Management in Jira - Xray Blog, accessed on February 23, 2026, https://www.getxray.app/blog/how-ai-is-reshaping-test-management-in-jira
+40. AI Agent Testing Guidelines: Automated QA for Reliable Pe, accessed on February 23, 2026, https://agentiveaiq.com/blog/automated-testing-guidelines-for-ai-agents
+41. Self-Healing Test Automation: Smarter Testing for Modern Apps - Functionize, accessed on February 23, 2026, https://www.functionize.com/automated-testing/self-healing-test-automation
+42. Agentic AI in QA: Self-Healing Tests, Root-Cause Detection & Beyond - Medium, accessed on February 23, 2026, https://medium.com/@AziroTech/agentic-ai-in-qa-self-healing-tests-root-cause-detection-beyond-0978983f7bf1
+43. AI Test Automation Platform Guide: Complete 2025 Buyer's Handbook - Virtuoso QA, accessed on February 23, 2026, https://www.virtuosoqa.com/post/ai-test-automation-platform-guide-2025-technical-buyers-handbook
+44. AI in Software Testing: Hype, Reality, and Where Teams Actually See ROI - Digital.ai, accessed on February 23, 2026, https://digital.ai/catalyst-blog/ai-in-software-testing-hype-reality-and-where-teams-actually-see-roi/
+45. What Is Root Cause Analysis in Software Testing? - Virtuoso QA, accessed on February 23, 2026, https://www.virtuosoqa.com/post/what-is-root-cause-analysis
+46. Designing an AI-Driven Failure Intelligence Ecosystem for Automated Testing - Medium, accessed on February 23, 2026, https://medium.com/@umang642/designing-an-ai-driven-failure-intelligence-ecosystem-for-automated-testing-96b2c69b4f5e
+47. Integration Testing - Definition, Types, & Best Practices - Virtuoso QA, accessed on February 23, 2026, https://www.virtuosoqa.com/testing-guides/what-is-integration-testing
+48. How do I attach a screenshot while creating the issue using Jira rest api in Pytest framework, accessed on February 23, 2026, https://community.atlassian.com/forums/Jira-questions/How-do-I-attach-a-screenshot-while-creating-the-issue-using-Jira/qaq-p/1893482
+49. AgentRx: Diagnosing AI Agent Failures from Execution Trajectories - Microsoft Research, accessed on February 23, 2026, https://www.microsoft.com/en-us/research/publication/agentrx-diagnosing-ai-agent-failures-from-execution-trajectories/
+50. AI Agents in CI/CD Pipelines for Continuous Quality | Mabl, accessed on February 23, 2026, https://www.mabl.com/blog/ai-agents-cicd-pipelines-continuous-quality
+51. Graph Neural Network–Based Adaptive Threat Detection for Cloud Identity and Access Management Logs - arXiv, accessed on February 23, 2026, https://arxiv.org/html/2512.10280v1
+52. Graph-Based AI Techniques for Role Mining and Access Optimization in Complex Enterprises - ResearchGate, accessed on February 23, 2026, https://www.researchgate.net/publication/393784352_Graph-Based_AI_Techniques_for_Role_Mining_and_Access_Optimization_in_Complex_Enterprises
+53. The Role of Graph Neural Networks, Transformers, and Reinforcement Learning in Network Threat Detection: A Systematic Literature Review - MDPI, accessed on February 23, 2026, https://www.mdpi.com/2079-9292/14/21/4163
+54. An Accurate and Scalable Role Mining Algorithm based on Graph Embedding and Unsupervised Feature Learning - ScholarSpace, accessed on February 23, 2026, https://scholarspace.manoa.hawaii.edu/bitstreams/c84a0fbf-42cb-4956-a110-327cd9356071/download
+55. Role Minimization Optimization Algorithm Based on Concept Lattice Factor - MDPI, accessed on February 23, 2026, https://www.mdpi.com/2227-7390/11/14/3047
+56. torch_geometric.nn.conv.SAGEConv — pytorch_geometric documentation - PyTorch Geometric, accessed on February 23, 2026, https://pytorch-geometric.readthedocs.io/en/2.7.0/generated/torch_geometric.nn.conv.SAGEConv.html
+57. Scaling GNNs via Neighbor Sampling — pytorch_geometric documentation, accessed on February 23, 2026, https://pytorch-geometric.readthedocs.io/en/2.5.2/tutorial/neighbor_loader.html
+58. Risk Engine: Smarter security in action - SecureAuth Product Docs, accessed on February 23, 2026, https://docs.secureauth.com/ciam/en/risk-engine--smarter-security-in-action.html
+59. Understanding AI-Powered Risk Scoring in Identity Systems, accessed on February 23, 2026, https://jisem-journal.com/index.php/journal/article/download/13987/6656/23759
+60. Risk scoring | Okta Identity Engine, accessed on February 23, 2026, https://help.okta.com/oie/en-us/content/topics/security/security_risk_scoring.htm
+61. Real-Time Risk Scoring for Payments: Stop Fraud Fast With Identity Insights - Vonage, accessed on February 23, 2026, https://www.vonage.com/resources/articles/risk-scoring-for-payments/
+62. (PDF) Privacy-Preserving Data Mining Techniques in Big Data: Balancing Security and Usability - ResearchGate, accessed on February 23, 2026, https://www.researchgate.net/publication/385684656_Privacy-Preserving_Data_Mining_Techniques_in_Big_Data_Balancing_Security_and_Usability
+63. What Is Data Mining Security? Highlighting its Threats, Opportunities, and Benefits | Fortra, accessed on February 23, 2026, https://www.fortra.com/blog/what-data-mining-security-highlighting-its-threats-opportunities-and-benefits
+64. Attacks on Anonymization-Based Privacy-Preserving: A Survey for Data Mining and Data Publishing - Scientific Research Publishing, accessed on February 23, 2026, https://www.scirp.org/journal/paperinformation?paperid=30061
+65. Privacy-Preserving Data Mining Metrics for Social Networking Services | Infonomics Society, accessed on February 23, 2026, https://infonomics-society.org/wp-content/uploads/Privacy-Preserving-Data-Mining-Metrics-for-Social-Networking-Services.pdf
+66. (PDF) Data mining with differential privacy - ResearchGate, accessed on February 23, 2026, https://www.researchgate.net/publication/221654669_Data_mining_with_differential_privacy
+67. Advancing privacy in learning analytics using differential privacy - arXiv, accessed on February 23, 2026, https://arxiv.org/html/2501.01786v1
+68. Differential Privacy for Databases - Emerald Publishing, accessed on February 23, 2026, https://www.emerald.com/ftdbs/article/11/2/109/1328612/Differential-Privacy-for-Databases
+69. The Principle of Least Privilege Access: Maximizing Data Security | BigID, accessed on February 23, 2026, https://bigid.com/blog/principle-of-least-privilege-access/
+70. Privacy-Preserving Data Mining Methods Metrics and Applications in Healthcare Informatics, accessed on February 23, 2026, https://www.itm-conferences.org/articles/itmconf/abs/2025/07/itmconf_icsice2025_04002/itmconf_icsice2025_04002.html
+71. How to achieve self-healing capabilities of AI Agent? - Tencent Cloud, accessed on February 23, 2026, https://www.tencentcloud.com/techpedia/126457
+72. Distributed Training in PyG — pytorch_geometric documentation, accessed on February 23, 2026, https://pytorch-geometric.readthedocs.io/en/2.6.1/tutorial/distributed_pyg.html
+73. Building Multi Agent Systems using LangGraph | by Sathwick - Medium, accessed on February 23, 2026, https://medium.com/@sathwickreddy/building-multi-agent-systems-using-langgraph-2e6055066336
+74. Why AI Agents Fail in Production: What I've Learned the Hard Way | Medium, accessed on February 23, 2026, https://medium.com/@michael.hannecke/why-ai-agents-fail-in-production-what-ive-learned-the-hard-way-05f5df98cbe5
+75. Top 6 Reasons Why AI Agents Fail in Production and How to Fix Them - Maxim AI, accessed on February 23, 2026, https://www.getmaxim.ai/articles/top-6-reasons-why-ai-agents-fail-in-production-and-how-to-fix-them/
+76. Build a Jira issue analyst Rovo Agent - Developer, Atlassian, accessed on February 23, 2026, https://developer.atlassian.com/platform/forge/build-a-jira-issue-analyst-rovo-agent/
+77. Building a JIRA AI Agent Using Spring AI and MCP - Medium, accessed on February 23, 2026, https://medium.com/version-1/building-a-jira-ai-agent-using-spring-ai-and-mcp-7b522235ebf7
+78. SimonStnn/AI-Jira-Reports: CERM Student AI Researcher – Using LLM's to convert technical developer updates from Jira to summary briefings. - GitHub, accessed on February 23, 2026, https://github.com/SimonStnn/CERM-Jira-LLM-Automation
+79. A Practical Guide to Integrating AI Developer Tools in Azure DevOps | by Krunal vekariya, accessed on February 23, 2026, https://medium.com/@krunalvekariya12345/a-practical-guide-to-integrating-ai-developer-tools-in-azure-devops-2545f63e881b
+80. How Veza Leverages Role Mining to Address the Evolving Needs of Identity Security and Empower SecOps Teams, accessed on February 23, 2026, https://veza.com/blog/role-mining-ai-identity-security/
+81. AI-powered test case generation using RAG–cloud, on-premise, and hybrid deployment strategies - Quest Global Horizons, accessed on February 23, 2026, https://horizons.questglobal.com/ai-powered-test-case-generation-using-rag-cloud-on-premise-and-hybrid-deployment-strategies/
+82. What is User Entity and Behavior Analytics (UEBA)? - Stellar Cyber, accessed on February 23, 2026, https://stellarcyber.ai/learn/what-is-ueba/
+83. What Is Role Mining? Importance, Key Insights & Benefits | CloudEagle.ai, accessed on February 23, 2026, https://www.cloudeagle.ai/blogs/what-is-role-mining
