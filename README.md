@@ -2,6 +2,8 @@
 
 > **Graph-Native Identity Intelligence for Adaptive Access Control**
 
+**Live demo:** https://sentinel-graph-two.vercel.app — _Demo: dashboard runs on bundled sample data (no live scoring backend). [Open dashboard](https://sentinel-graph-two.vercel.app/static/dashboard.html)._
+
 ## Quick Start
 
 ### One-command launch
